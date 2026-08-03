@@ -2,18 +2,20 @@ import { test } from "../Fixtures/pageFixtures";
 import { DashboardPage } from "../Pages/dashboardPage";
 import { AdminPage } from "../Pages/adminPage";
 import { CreateUser } from "../Helpers/createUser";
-
+import { LoginPage } from "../Pages/loginPage";
 test.describe("Create User Test Suite", () => {
   //Hooks for login and logout before and after each test
-  test.beforeEach(async ({ loginPage }) => {
+  test.beforeEach(async ({ page }) => {
     await test.step("Login to the application", async () => {
+      const loginPage = new LoginPage(page);
       await loginPage.visitLoginPage();
       await loginPage.login();
     });
   });
 
-  test.afterEach(async ({ dashboardPage }) => {
+  test.afterEach(async ({ page }) => {
     await test.step("Logout User", async () => {
+      const dashboardPage = new DashboardPage(page);
       await dashboardPage.logoutUser();
     });
   });
