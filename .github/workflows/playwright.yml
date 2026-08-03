@@ -24,6 +24,10 @@ jobs:
   test:
     runs-on: ubuntu-latest
 
+    strategy:
+      matrix:
+        project: [chromium]
+
     env:
       BASE_URL: ${{ secrets.BASE_URL }}
       USER_NAME: ${{ secrets.USER_NAME }}
