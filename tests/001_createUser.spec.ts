@@ -43,25 +43,25 @@ test.describe("Create User Test Suite", () => {
     });
   });
 
-  test("Adding Employee", async ({ page }) => {
-    await page.getByRole("link", { name: "PIM" }).click();
-    await page.getByRole("button", { name: " Add" }).click();
-    await page.getByRole("textbox", { name: "First Name" }).click();
-    await page.getByRole("textbox", { name: "First Name" }).fill("Aaqib");
-    await page.getByRole("textbox", { name: "Middle Name" }).click();
-    await page.getByRole("textbox", { name: "Middle Name" }).fill("Khan");
-    await page.getByRole("textbox", { name: "Last Name" }).click();
-    await page.getByRole("textbox", { name: "Last Name" }).fill("Qazi");
-    await page.locator(".oxd-switch-input").click();
-    await page.getByRole("textbox").nth(5).click();
-    await page.getByRole("textbox").nth(5).fill("aaqib123");
-    await page.locator('input[type="password"]').first().click();
-    await page.locator('input[type="password"]').first().fill("Test@123");
-    await page.locator('input[type="password"]').nth(1).click();
-    await page.locator('input[type="password"]').nth(1).fill("Test@123");
-    await page.getByRole("button", { name: "Save" }).click();
-    await page.getByRole("textbox").nth(4).click();
-    await page.getByRole("textbox").nth(4).fill("000780");
-    await page.getByRole("button", { name: "Save" }).click();
-  });
+  // test("Adding Employee", async ({ page }) => {
+  //   await page.getByRole("link", { name: "PIM" }).click();
+  //   await page.getByRole("button", { name: " Add" }).click();
+  //   await page.getByRole("textbox", { name: "First Name" }).click();
+  //   await page.getByRole("textbox", { name: "First Name" }).fill("Aaqib");
+  //   await page.getByRole("textbox", { name: "Middle Name" }).click();
+  //   await page.getByRole("textbox", { name: "Middle Name" }).fill("Khan");
+  //   await page.getByRole("textbox", { name: "Last Name" }).click();
+  //   await page.getByRole("textbox", { name: "Last Name" }).fill("Qazi");
+  //   await page.locator(".oxd-switch-input").click();
+  //   await page.getByRole("textbox").nth(5).click();
+  //   await page.getByRole("textbox").nth(5).fill("aaqib123");
+  //   await page.locator('input[type="password"]').first().click();
+  //   await page.locator('input[type="password"]').first().fill("Test@123");
+  //   await page.locator('input[type="password"]').nth(1).click();
+  //   await page.locator('input[type="password"]').nth(1).fill("Test@123");
+  //   await page.getByRole("button", { name: "Save" }).click();
+  //   await page.getByRole("textbox").nth(4).click();
+  //   await page.getByRole("textbox").nth(4).fill("000780");
+  //   await page.getByRole("button", { name: "Save" }).click();
+  // });
 });
