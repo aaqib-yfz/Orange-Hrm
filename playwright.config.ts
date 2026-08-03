@@ -1,6 +1,9 @@
 import { defineConfig, devices } from "@playwright/test";
 
-const isCI = !!(globalThis as any)?.process?.env?.CI;
+import dotenv from "dotenv";
+dotenv.config();
+
+const isCI = !!process.env.CI;
 
 /**
  * Read environment variables from file.
@@ -28,10 +31,11 @@ export default defineConfig({
   /* Shared settings for all the projects below. See https://playwright.dev/docs/api/class-testoptions. */
   use: {
     /* Base URL to use in actions like `await page.goto('')`. */
-    // baseURL: 'http://localhost:3000',
-    headless: false,
+    baseURL: process.env.BASE_URL,
+
+    headless: !!process.env.CI,
     launchOptions: {
-      slowMo: 700,
+      slowMo: process.env.CI ? 0 : 700,
     },
     screenshot: "only-on-failure",
     video: "retain-on-failure",

@@ -1,19 +1,18 @@
-import { test, expect } from "@playwright/test";
+import { test } from "../Fixtures/pageFixtures";
 import { DashboardPage } from "../Pages/dashboardPage";
 import { AdminPage } from "../Pages/adminPage";
 import { CreateUser } from "../Helpers/createUser";
-import {} from "../Fixtures/pageFixtures";
 
 test.describe("Create User Test Suite", () => {
   //Hooks for login and logout before and after each test
-  test.beforeEach(async ({ loginPage }: any) => {
+  test.beforeEach(async ({ loginPage }) => {
     await test.step("Login to the application", async () => {
       await loginPage.visitLoginPage();
       await loginPage.login();
     });
   });
 
-  test.afterEach(async ({ dashboardPage }: any) => {
+  test.afterEach(async ({ dashboardPage }) => {
     await test.step("Logout User", async () => {
       await dashboardPage.logoutUser();
     });
@@ -28,7 +27,10 @@ test.describe("Create User Test Suite", () => {
   test("Create User and Delete User", async ({
     dashboardPage,
     adminPage,
-  }: any) => {
+  }: {
+    dashboardPage: DashboardPage;
+    adminPage: AdminPage;
+  }) => {
     await test.step("Navigate to Admin Page", async () => {
       await dashboardPage.visitAdminPage();
     });
